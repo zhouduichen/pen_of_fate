@@ -1,15 +1,17 @@
 """OpenAI API 文本适配器"""
 import json, os
 from .base import BaseTextAdapter
+from ..llm_config import get_text_generation_config
 
 
 class OpenAIAdapter(BaseTextAdapter):
     """调用 OpenAI 兼容 API 进行文本分析。"""
 
     def __init__(self, api_key: str = "", api_base: str = "", model: str = ""):
-        self.api_key = api_key or os.environ.get("OPENAI_API_KEY", "")
-        self.api_base = (api_base or os.environ.get("OPENAI_API_BASE", "")).rstrip("/")
-        self.model = model or os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
+        env_config = get_text_generation_config()
+        self.api_key = api_key or env_config.api_key
+        self.api_base = (api_base or env_config.api_base).rstrip("/")
+        self.model = model or env_config.model
 
     def _call_api(self, system_prompt: str, user_prompt: str) -> dict:
         """调用 OpenAI chat completions API。"""

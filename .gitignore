@@ -8,6 +8,7 @@ frontend/src-tauri/target/
 frontend/src-tauri/resources/*.exe
 
 # Backend build/runtime output
+backend/.env
 backend/build/
 backend/dist/
 backend/exports/
