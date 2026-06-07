@@ -23,6 +23,7 @@ def _build_asset_dict(a: Asset) -> dict:
         "thumbnail_url": f"/api/files/{a.project_id}/{tp}" if tp else "",
         "source": a.source,
         "status": a.status,
+        "metadata_json": a.metadata_json or {},
         "created_at": a.created_at.isoformat(),
     }
 

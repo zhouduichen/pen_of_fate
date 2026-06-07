@@ -12,9 +12,10 @@ import type { AIConfig } from '../types'
 const { Title, Text } = Typography
 
 const PROVIDERS = [
-  { value: 'openai', label: 'OpenAI' },
-  { value: 'custom', label: '自定义 (兼容 OpenAI)' },
-  { value: 'anthropic', label: 'Anthropic' },
+  { value: 'deepseek', label: 'DeepSeek', apiBase: 'https://api.deepseek.com', model: 'deepseek-chat' },
+  { value: 'qwen', label: '通义千问', apiBase: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen-plus' },
+  { value: 'openai', label: 'OpenAI', apiBase: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
+  { value: 'custom', label: '自定义 (兼容 OpenAI)', apiBase: '', model: '' },
 ]
 
 export default function Settings() {
@@ -22,10 +23,19 @@ export default function Settings() {
   const [configs, setConfigs] = useState<AIConfig[]>([])
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
-  const [provider, setProvider] = useState('openai')
+  const [provider, setProvider] = useState('deepseek')
   const [apiKey, setApiKey] = useState('')
   const [apiBase, setApiBase] = useState('')
   const [modelName, setModelName] = useState('')
+
+  const handleProviderChange = (value: string) => {
+    setProvider(value)
+    const p = PROVIDERS.find(x => x.value === value)
+    if (p) {
+      setApiBase(p.apiBase)
+      setModelName(p.model)
+    }
+  }
 
   const loadConfigs = async () => {
     setLoading(true)
@@ -143,7 +153,7 @@ export default function Settings() {
             <Text style={{ display: 'block', marginBottom: 4, color: '#4a3048' }}>AI 提供商</Text>
             <Select
               value={provider}
-              onChange={setProvider}
+              onChange={handleProviderChange}
               options={PROVIDERS}
               style={{ width: 280 }}
             />

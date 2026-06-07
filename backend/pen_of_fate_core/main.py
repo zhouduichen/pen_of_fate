@@ -10,11 +10,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from .database import engine, Base
-from .routers import projects, candidates, assets, gamescript, snapshots, jobs, files, aiconfig, export
+from .routers import projects, candidates, assets, gamescript, snapshots, jobs, files, aiconfig, export, voice, comfyui
 from .services import create_project, seed_built_in_bgms
 from .mock_data.demo_data import PROJECT_ID, MOCK_ASSETS
 from .models import Asset, Project
 from .logging_config import setup_logging
+from .comfyui_manager import get_manager as get_comfyui_manager
 
 logger = logging.getLogger("pen_of_fate")
 
@@ -64,8 +65,16 @@ async def lifespan(app: FastAPI):
         logger.info("startup_complete")
     finally:
         db.close()
+
+    # 自动启动 ComfyUI
+    comfyui_mgr = get_comfyui_manager()
+    comfyui_status = comfyui_mgr.ensure_running()
+    logger.info("comfyui_auto_start", extra={"status": comfyui_status})
+
     yield
+
     logger.info("shutdown")
+    comfyui_mgr.shutdown()
 
 
 app = FastAPI(title="Pen of Fate API", version="0.1.0", lifespan=lifespan)
@@ -93,6 +102,8 @@ app.include_router(jobs.router)
 app.include_router(files.router)
 app.include_router(aiconfig.router)
 app.include_router(export.router)
+app.include_router(voice.router)
+app.include_router(comfyui.router)
 
 # Token 验证（桌面模式）
 BACKEND_TOKEN = os.environ.get("BACKEND_TOKEN", "")

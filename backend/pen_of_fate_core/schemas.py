@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional, Any
 from datetime import datetime
 
@@ -109,6 +109,14 @@ class AssetCreateResponse(BaseModel):
     created_at: datetime
 
 
+class VoiceGenerationRequest(BaseModel):
+    character_id: str
+    text: str = ""
+    voice_requirement: str = ""
+    cfg_value: float = 2.0
+    inference_timesteps: int = 10
+
+
 class ExportRequest(BaseModel):
     project_id: str
     format: str = "web"  # web / renpy
@@ -138,3 +146,28 @@ class AIConfigOut(BaseModel):
     model_name: str
     is_active: str
     created_at: datetime
+
+
+class ComfyUIImageGenerateRequest(BaseModel):
+    reference_asset_id: str = ""
+    character_id: str = ""
+    outfit_request: str = ""
+    extra_prompt: str = ""
+    negative_prompt: str = ""
+    asset_type: str = "character_sprite"
+    owner_type: str = "character"
+    owner_id: str = ""
+    lora_name: str = ""
+    workflow_path: str = ""
+    node_overrides: dict[str, dict[str, Any]] = Field(default_factory=dict)
+    wait_timeout_seconds: int = 600
+
+
+class ComfyUILoraTrainRequest(BaseModel):
+    reference_asset_id: str
+    character_id: str = ""
+    trigger_word: str = ""
+    lora_name: str = ""
+    workflow_path: str = ""
+    node_overrides: dict[str, dict[str, Any]] = Field(default_factory=dict)
+    wait_timeout_seconds: int = 1800

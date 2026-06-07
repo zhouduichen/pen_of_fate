@@ -1,5 +1,8 @@
 import api from './client'
-import type { Project, Candidate, ActiveRef, Asset, Snapshot, AIConfig } from '../types'
+import type {
+  Project, Candidate, ActiveRef, Asset, Snapshot, AIConfig,
+  VoiceModelStatus, VoiceProfile, ComfyUIStatus, ComfyUILoraProfile, GenerationJob,
+} from '../types'
 
 // Projects
 export const listProjects = () => api.get<Project[]>('/projects').then(r => r.data)
@@ -64,6 +67,50 @@ export const deleteAsset = (projectId: string, assetId: string) =>
 
 export const getAssetUsages = (projectId: string, assetId: string) =>
   api.get(`/projects/${projectId}/assets/${assetId}/usages`).then(r => r.data)
+
+// ComfyUI
+export const getComfyUIStatus = (projectId: string) =>
+  api.get<ComfyUIStatus>(`/projects/${projectId}/comfyui/status`).then(r => r.data)
+
+export const retryComfyUI = (projectId: string) =>
+  api.post<{ result: string; server: { connected: boolean; error?: string } }>(`/projects/${projectId}/comfyui/retry`).then(r => r.data)
+
+export const generateComfyUIImage = (
+  projectId: string,
+  payload: {
+    reference_asset_id: string
+    character_id?: string
+    outfit_request?: string
+    extra_prompt?: string
+    negative_prompt?: string
+    asset_type?: string
+    owner_type?: string
+    owner_id?: string
+    lora_name?: string
+  },
+) => api.post<{ job: GenerationJob; asset: Asset }>(`/projects/${projectId}/comfyui/generate-image`, payload).then(r => r.data)
+
+export const trainComfyUILora = (
+  projectId: string,
+  payload: {
+    reference_asset_id: string
+    character_id?: string
+    trigger_word?: string
+    lora_name?: string
+  },
+) => api.post<{ job: GenerationJob; profile: ComfyUILoraProfile; reference_asset: Asset }>(`/projects/${projectId}/comfyui/train-lora`, payload).then(r => r.data)
+
+// Voice
+export const getVoiceStatus = (projectId: string) =>
+  api.get<VoiceModelStatus>(`/projects/${projectId}/voice/status`).then(r => r.data)
+
+export const listVoiceProfiles = (projectId: string) =>
+  api.get<VoiceProfile[]>(`/projects/${projectId}/voice/profiles`).then(r => r.data)
+
+export const generateVoice = (
+  projectId: string,
+  payload: { character_id: string; text?: string; voice_requirement?: string; cfg_value?: number; inference_timesteps?: number },
+) => api.post(`/projects/${projectId}/voice/generate`, payload, { timeout: 600000 }).then(r => r.data)
 
 // Snapshots
 export const createSnapshot = (projectId: string, name = '') =>

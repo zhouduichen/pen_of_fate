@@ -123,6 +123,70 @@ def create_asset(
     return asset
 
 
+def register_generated_asset(
+    db: Session,
+    project_id: str,
+    asset_type: str,
+    source_path_abs: str,
+    owner_type: str = "",
+    owner_id: str = "",
+    source: str = "ai_generated",
+    metadata: dict | None = None,
+) -> Asset:
+    """Copy a generated file into the project asset library and create Asset."""
+    source_path = os.path.abspath(source_path_abs)
+    if not os.path.isfile(source_path):
+        raise ValueError(f"Generated file not found: {source_path}")
+
+    ext = os.path.splitext(source_path)[1].lower() or ".png"
+    allowed = ALLOWED_EXTENSIONS.get(asset_type, set())
+    if ext not in allowed:
+        raise ValueError(f"不支持的文件类型 '{ext}'，素材类型 '{asset_type}' 允许: {', '.join(allowed)}")
+
+    asset_dir = get_project_asset_dir(project_id)
+    subdir_name = get_type_subdir(asset_type)
+    subdir = os.path.join(asset_dir, subdir_name)
+    os.makedirs(subdir, exist_ok=True)
+
+    asset_id = str(uuid.uuid4())
+    filename = f"{asset_id}{ext}"
+    dest = os.path.join(subdir, filename)
+    shutil.copyfile(source_path, dest)
+    rel_path = os.path.join(subdir_name, filename)
+
+    thumb_rel = ""
+    if asset_type in ("background", "character_sprite"):
+        thumb_name = f"{asset_id}_thumb.png"
+        thumb_abs = os.path.join(subdir, thumb_name)
+        generate_thumbnail(dest, thumb_abs)
+        thumb_rel = os.path.join(subdir_name, thumb_name)
+
+    file_hash = ""
+    try:
+        with open(dest, "rb") as f:
+            file_hash = hashlib.sha256(f.read()).hexdigest()[:16]
+    except Exception:
+        pass
+
+    asset = Asset(
+        id=asset_id,
+        project_id=project_id,
+        asset_type=asset_type,
+        owner_type=owner_type,
+        owner_id=owner_id,
+        file_path=rel_path,
+        thumbnail_path=thumb_rel,
+        hash=file_hash,
+        source=source,
+        status="active",
+        metadata_json=metadata or {},
+    )
+    db.add(asset)
+    db.commit()
+    db.refresh(asset)
+    return asset
+
+
 def delete_asset(db: Session, asset_id: str):
     """软删除素材 + 删除磁盘文件。"""
     asset = db.query(Asset).filter(Asset.id == asset_id).first()

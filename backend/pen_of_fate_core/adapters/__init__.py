@@ -13,7 +13,7 @@ def get_text_adapter(db: Session, project_id: str) -> BaseTextAdapter:
         AIConfig.is_active == "active",
     ).first()
 
-    if config and config.api_key and config.provider in ("openai", "custom"):
+    if config and config.api_key and config.provider in ("openai", "custom", "qwen"):
         from .openai_adapter import OpenAIAdapter
         return OpenAIAdapter(
             api_key=config.api_key,

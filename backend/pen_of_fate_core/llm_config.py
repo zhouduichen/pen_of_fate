@@ -51,6 +51,20 @@ def _first_env(*names: str, default: str = "") -> str:
 
 
 def get_text_generation_config() -> ProviderConfig:
+    provider = _first_env("TEXT_GENERATION_PROVIDER", default="deepseek").lower().strip()
+
+    if provider == "qwen":
+        return ProviderConfig(
+            api_key=_first_env("TEXT_GENERATION_API_KEY", "QWEN_API_KEY"),
+            api_base=_first_env(
+                "TEXT_GENERATION_API_BASE",
+                "QWEN_API_BASE",
+                default="https://dashscope.aliyuncs.com/compatible-mode/v1",
+            ).rstrip("/"),
+            model=_first_env("TEXT_GENERATION_MODEL", default="qwen-plus"),
+        )
+
+    # deepseek / openai / custom
     return ProviderConfig(
         api_key=_first_env("TEXT_GENERATION_API_KEY", "DEEPSEEK_API_KEY", "OPENAI_API_KEY"),
         api_base=_first_env(
