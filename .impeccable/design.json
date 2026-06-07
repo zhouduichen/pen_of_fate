@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-07T04:45:00.000Z",
+  "title": "Design System: Pen of Fate / 缘之笔",
+  "extensions": {
+    "colorMeta": {
+      "surface-base": { "role": "background", "displayName": "Rose Base", "canonical": "oklch(0.97 0.008 350)", "tonalRamp": ["#fdf3f7", "#fef6fb", "#fef8fc", "#fffafd", "#fffbfe", "#fffdfe", "#ffffff", "#ffffff"] },
+      "surface-elevated": { "role": "surface", "displayName": "White Glass", "canonical": "rgba(255,255,255,0.65)", "tonalRamp": ["#f5f0f3", "#f8f3f6", "#fbf6f9", "#fdf9fb", "#fefbfd", "#fffdfe", "#ffffff", "#ffffff"] },
+      "primary": { "role": "primary", "displayName": "Pink Blossom", "canonical": "oklch(0.65 0.20 355)", "tonalRamp": ["#fce4ec", "#f8bbd0", "#f48fb1", "#f06292", "#ec407a", "#e91e63", "#d81b60", "#c2185b"] },
+      "primary-soft": { "role": "primary-container", "displayName": "Petal Soft", "canonical": "oklch(0.78 0.10 355)", "tonalRamp": ["#fce4ec", "#f8bbd0", "#f48fb1", "#f06292", "#ec407a", "#e91e63", "#d81b60", "#c2185b"] },
+      "secondary": { "role": "secondary", "displayName": "Lavender Mist", "canonical": "oklch(0.68 0.14 320)", "tonalRamp": ["#f3e5f5", "#e1bee7", "#ce93d8", "#ba68c8", "#ab47bc", "#9c27b0", "#8e24aa", "#7b1fa2"] },
+      "accent-gold": { "role": "tertiary", "displayName": "Warm Gold", "canonical": "oklch(0.78 0.15 65)", "tonalRamp": ["#fff8e1", "#ffecb3", "#ffe082", "#ffd54f", "#ffca28", "#ffc107", "#ffb300", "#ffa000"] },
+      "text-primary": { "role": "on-surface", "displayName": "Deep Mauve", "canonical": "oklch(0.32 0.04 340)", "tonalRamp": ["#4a3048", "#5a4058", "#6a5068", "#7a6078", "#8a7088", "#9a8098", "#aa90a8", "#baa0b8"] }
+    },
+    "typographyMeta": {
+      "heading": { "displayName": "Heading", "purpose": "Page titles. One per page." },
+      "title": { "displayName": "Title", "purpose": "Card titles, section headings." },
+      "body": { "displayName": "Body", "purpose": "All reading text. Max 70ch." },
+      "label": { "displayName": "Label", "purpose": "Buttons, menu items, tags, headers." }
+    },
+    "shadows": [
+      { "name": "card-glow", "value": "0 2px 12px rgba(160, 80, 140, 0.08)", "purpose": "Standard card elevation." },
+      { "name": "card-hover", "value": "0 4px 20px rgba(160, 80, 140, 0.12)", "purpose": "Hovered cards and dropdowns." },
+      { "name": "modal", "value": "0 8px 32px rgba(160, 80, 140, 0.18)", "purpose": "Modal dialogs." },
+      { "name": "button-glow", "value": "0 4px 16px rgba(240, 98, 146, 0.3)", "purpose": "Primary button glow." },
+      { "name": "button-glow-hover", "value": "0 6px 24px rgba(240, 98, 146, 0.4)", "purpose": "Primary button hover glow." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Default easing for state transitions." },
+      { "name": "duration-state", "value": "200ms", "purpose": "Hover, focus, active state transitions." },
+      { "name": "duration-reveal", "value": "300ms", "purpose": "Modal/popover enter animations." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "960px" },
+      { "name": "lg", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Pink pill button with warm glow shadow. Primary CTA across the app.",
+      "html": "<button class=\"ds-btn-primary\">开始分析</button>",
+      "css": ".ds-btn-primary { background: #f06292; color: #fff; padding: 8px 24px; font-size: 13px; font-weight: 500; letter-spacing: 0.03em; border: none; border-radius: 24px; cursor: pointer; box-shadow: 0 4px 16px rgba(240, 98, 146, 0.3); transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background: #ec407a; box-shadow: 0 6px 24px rgba(240, 98, 146, 0.4); transform: translateY(-1px); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:disabled { opacity: 0.4; box-shadow: none; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Ghost button with pink tint. Secondary actions.",
+      "html": "<button class=\"ds-btn-ghost\">取消</button>",
+      "css": ".ds-btn-ghost { background: rgba(240, 98, 146, 0.08); color: #f06292; padding: 8px 24px; font-size: 13px; font-weight: 500; letter-spacing: 0.03em; border: none; border-radius: 24px; cursor: pointer; transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-ghost:hover { background: rgba(240, 98, 146, 0.15); } .ds-btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }"
+    },
+    {
+      "name": "Glass Card",
+      "kind": "card",
+      "refersTo": "card-glass",
+      "description": "Frosted glass card. Default container across the app.",
+      "html": "<div class=\"ds-card-glass\"><div style=\"font-weight:600;font-size:16px;color:#4a3048;margin-bottom:8px\">剧情节点</div><div style=\"font-size:14px;color:#9e8a9b;line-height:1.7\">内容区域</div></div>",
+      "css": ".ds-card-glass { background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 16px; padding: 24px; border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: 0 2px 12px rgba(160, 80, 140, 0.08); }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Frosted glass input with pink focus glow.",
+      "html": "<input class=\"ds-input\" placeholder=\"在此粘贴内容...\" />",
+      "css": ".ds-input { background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #4a3048; padding: 10px 16px; font-size: 14px; line-height: 1.7; border: 1px solid rgba(224, 176, 208, 0.35); border-radius: 12px; outline: none; width: 100%; transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1); box-sizing: border-box; } .ds-input::placeholder { color: rgba(158, 138, 155, 0.6); } .ds-input:focus { border-color: #f06292; box-shadow: 0 0 0 3px rgba(240, 98, 146, 0.15); } .ds-input:disabled { opacity: 0.4; cursor: not-allowed; }"
+    },
+    {
+      "name": "Nav Item",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Sidebar navigation item with pink ghost active state.",
+      "html": "<nav><div class=\"ds-nav-item\">导入分析</div><div class=\"ds-nav-item ds-nav-item-active\">核心确认</div><div class=\"ds-nav-item\">素材处理</div></nav>",
+      "css": ".ds-nav-item { padding: 8px 12px; font-size: 13px; font-weight: 500; letter-spacing: 0.03em; color: #9e8a9b; border-radius: 8px; cursor: pointer; transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1); margin-bottom: 2px; } .ds-nav-item:hover { color: #4a3048; background: rgba(240, 98, 146, 0.05); } .ds-nav-item-active { color: #f06292; background: rgba(240, 98, 146, 0.10); } .ds-nav-item-active:hover { color: #f06292; background: rgba(240, 98, 146, 0.12); }"
+    },
+    {
+      "name": "Tag / Chip",
+      "kind": "chip",
+      "refersTo": "tag-default",
+      "description": "Pink soft-filled tag for status and categorization.",
+      "html": "<span class=\"ds-tag\">日常</span><span class=\"ds-tag ds-tag-secondary\">浪漫</span><span class=\"ds-tag ds-tag-gold\">重要</span>",
+      "css": ".ds-tag { display: inline-block; background: #f8bbd0; color: #4a3048; padding: 2px 10px; font-size: 12px; font-weight: 500; border-radius: 6px; margin-right: 4px; } .ds-tag-secondary { background: #e1bee7; } .ds-tag-gold { background: #ffe082; color: #5a4020; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Glass Atelier",
+    "overview": "A light, airy interface with the warmth of an otome game title screen. Pink and rose quartz tones float over translucent glass surfaces, layered with soft shadows and gentle blur. This is a creative space that feels like stepping into a romance visual novel's UI — approachable, emotional, and meticulously crafted. Every surface carries a delicate materiality: frosted glass panels, luminous pink glows, and warm golden highlights for moments of emphasis. The density is product-appropriate — this is still a tool — but the atmosphere is unapologetically romantic.",
+    "keyCharacteristics": [
+      "Light pink-white base with warm rose undertones, never clinical white",
+      "Glass surfaces with backdrop-filter: blur() as the primary card treatment",
+      "Pink/magenta primary with a soft, luminous quality — not flat, not neon",
+      "Gold reserved for emotional highlights and completion states",
+      "Rounded corners throughout (12–24px), generous and soft",
+      "Shadows are warm-tinted and diffused, not cool gray",
+      "Chinese-first typography with careful Western fallback"
+    ],
+    "rules": [
+      { "name": "The Glass, Not Flat Rule", "body": "Surfaces should feel translucent and layered, not solid and opaque. Every card and panel should use either backdrop-filter: blur() or a semi-transparent background that lets the rose base breathe through.", "section": "colors" },
+      { "name": "The Warm Shadow Rule", "body": "Every box-shadow in the system uses pink/rose-tinted rgba, never neutral black. The shadow color rgba(160, 80, 140, X) ensures shadows feel like the surface is casting a warm glow.", "section": "elevation" },
+      { "name": "The One Family Rule", "body": "No display/body pairing. The otome atmosphere is built through color, glass texture, and composition, not through font swaps.", "section": "typography" },
+      { "name": "The Gold Rarity Rule", "body": "Gold is reserved for character names in dialogue and completion states. It appears on no more than 5% of any screen.", "section": "colors" }
+    ],
+    "dos": [
+      "Do use the warm rose base (#fef6fb) as the primary backdrop.",
+      "Do use frosted glass cards (backdrop-filter: blur(12px)) as the default container.",
+      "Do use pink (#f06292) for primary actions and active states. Pair with warm glow shadow.",
+      "Do use warm-tinted shadows (rgba(160, 80, 140, X)) throughout.",
+      "Do use fully rounded buttons (24px) for primary actions.",
+      "Do use gold (#ffb74d) for character names and completion states. Use sparingly.",
+      "Do use the single system font stack."
+    ],
+    "donts": [
+      "Don't use enterprise blue, dark navies, or gray backdrops.",
+      "Don't use cool gray shadows. Every shadow must have pink/rose undertones.",
+      "Don't use flat, opaque white cards against the rose base. Glass is the default.",
+      "Don't use side-stripe borders as accent.",
+      "Don't use gradient text or decorative background-clip: text effects.",
+      "Don't use display fonts on buttons, labels, or body text.",
+      "Don't use neon or high-saturation colors."
+    ]
+  }
+}

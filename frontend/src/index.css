@@ -1,0 +1,228 @@
+/* ============================================
+   Pen of Fate — Design System
+   "The Glass Atelier"
+   Derived from DESIGN.md
+   ============================================ */
+
+/* ---- CSS Custom Properties ---- */
+:root {
+  /* Colors */
+  --color-surface-base: #fef6fb;
+  --color-surface-elevated: #ffffff;
+  --color-surface-glass: rgba(255, 255, 255, 0.65);
+  --color-primary: #f06292;
+  --color-primary-deep: #ec407a;
+  --color-primary-soft: #f8bbd0;
+  --color-secondary: #ce93d8;
+  --color-accent-gold: #ffb74d;
+  --color-gold-halo: rgba(255, 183, 77, 0.2);
+  --color-text-primary: #4a3048;
+  --color-text-secondary: #9e8a9b;
+  --color-text-on-primary: #ffffff;
+  --color-border-light: rgba(224, 176, 208, 0.35);
+  --color-border-glass: rgba(255, 255, 255, 0.5);
+  --color-success: #66bb6a;
+  --color-warning: #ffa726;
+  --color-error: #ef5350;
+
+  /* Shadows — warm pink undertone, never cool gray */
+  --shadow-card: 0 2px 12px rgba(160, 80, 140, 0.08);
+  --shadow-elevated: 0 4px 20px rgba(160, 80, 140, 0.12);
+  --shadow-modal: 0 8px 32px rgba(160, 80, 140, 0.18);
+  --shadow-glow-pink: 0 4px 16px rgba(240, 98, 146, 0.3);
+  --shadow-glow-gold: 0 4px 16px rgba(255, 183, 77, 0.25);
+
+  /* Border radius */
+  --rounded-sm: 6px;
+  --rounded-md: 12px;
+  --rounded-lg: 16px;
+  --rounded-xl: 24px;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+}
+
+/* ---- Reset & Base ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-surface-base);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- Scrollbar (Webkit) ---- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(224, 176, 208, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 176, 208, 0.5);
+}
+
+/* ---- Glass Card Utility ---- */
+.glass-card {
+  background: var(--color-surface-glass) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid var(--color-border-glass) !important;
+  border-radius: var(--rounded-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+  transition: box-shadow 200ms ease-out, background 200ms ease-out !important;
+}
+
+.glass-card:hover {
+  box-shadow: var(--shadow-elevated) !important;
+}
+
+/* ---- Solid Card Utility ---- */
+.solid-card {
+  background: var(--color-surface-elevated) !important;
+  border: 1px solid var(--color-border-light) !important;
+  border-radius: var(--rounded-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+  transition: box-shadow 200ms ease-out !important;
+}
+
+/* ---- Glass Input ---- */
+.glass-input {
+  background: var(--color-surface-glass) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid var(--color-border-light) !important;
+  border-radius: var(--rounded-md) !important;
+  transition: border-color 200ms ease-out, box-shadow 200ms ease-out !important;
+}
+
+.glass-input:focus {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(240, 98, 146, 0.15) !important;
+}
+
+/* ---- Pill Button ---- */
+.pill-btn {
+  border-radius: var(--rounded-xl) !important;
+}
+
+/* ---- Loading State ---- */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.loading-container .ant-spin-dot-item {
+  background-color: var(--color-primary) !important;
+}
+
+.loading-container .ant-spin-text {
+  color: var(--color-text-secondary) !important;
+  margin-top: 8px !important;
+}
+
+/* ---- Empty State ---- */
+.empty-state {
+  text-align: center;
+  padding: 40px 24px;
+  color: var(--color-text-secondary);
+}
+
+.empty-state-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+  display: block;
+  color: var(--color-secondary);
+}
+
+.empty-state-text {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* ---- Gold Highlight ---- */
+.gold-highlight {
+  color: var(--color-accent-gold) !important;
+}
+
+.gold-halo {
+  background: var(--color-gold-halo) !important;
+}
+
+/* ---- Page Container ---- */
+.page-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ---- Step indicator colors ---- */
+.step-done-icon {
+  color: var(--color-primary);
+}
+
+.step-active-dot {
+  color: var(--color-primary);
+}
+
+.step-future {
+  color: var(--color-text-secondary);
+}
+
+/* ---- Modal backdrop ---- */
+.glass-modal-backdrop {
+  background: rgba(240, 98, 146, 0.08) !important;
+}
+
+/* ---- Selection ---- */
+::selection {
+  background: rgba(240, 98, 146, 0.2);
+  color: var(--color-text-primary);
+}
+
+/* ---- Focus ---- */
+:focus-visible {
+  outline-color: var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ---- Text Color Utilities ---- */
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-pink { color: var(--color-primary); }
+.text-gold { color: var(--color-accent-gold); }
+
+/* ---- Background Utilities ---- */
+.bg-soft-pink { background: rgba(240, 98, 146, 0.04); }
+.bg-soft-gold { background: var(--color-gold-halo); }
+.bg-glass { background: var(--color-surface-glass); }

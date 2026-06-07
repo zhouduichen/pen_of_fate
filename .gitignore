@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+frontend/src-tauri/target/
+frontend/src-tauri/resources/*.exe
+
+# Backend build/runtime output
+backend/build/
+backend/dist/
+backend/exports/
+backend/projects/
+backend/*.spec
+backend/*.sqlite
+backend/*.sqlite-*
+backend/server_log.txt
+
+# Root runtime output
+build/
+dist/
+exports/
+projects/
+*.sqlite
+*.sqlite-*
+server_log.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
